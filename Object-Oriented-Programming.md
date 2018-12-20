@@ -23,3 +23,8 @@
 ![](https://github.com/jordy33/java/blob/master/oop/21.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/oop/22.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/oop/23.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/oop/24.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/oop/25.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/oop/26.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/oop/27.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/oop/28.png?raw=true)
