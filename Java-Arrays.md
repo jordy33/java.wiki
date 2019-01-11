@@ -23,7 +23,7 @@ public class Main {
 } 
 
 ```
-This method finds and returns the index of the first unmatched element between the two specified arrays.
+### This method finds and returns the index of the first unmatched element between the two specified arrays.
 ```
 // Java program to demonstrate 
 // Array.mismatch() method 
