@@ -88,10 +88,6 @@ public static void main(String[] args) {
 ![](https://github.com/jordy33/java/blob/master/inheritance/46.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/47.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/48.png?raw=true)
-![](https://github.com/jordy33/java/blob/master/inheritance/49.png?raw=true)
-![](https://github.com/jordy33/java/blob/master/inheritance/50.png?raw=true)
-![](https://github.com/jordy33/java/blob/master/inheritance/51.png?raw=true)
-![](https://github.com/jordy33/java/blob/master/inheritance/52.png?raw=true)
 
 ### Code Example
 ```
@@ -110,3 +106,55 @@ public static void main(String[] args) {
     obj.display(); 
 } 
 ```
+
+![](https://github.com/jordy33/java/blob/master/inheritance/49.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/50.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/51.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/52.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/53.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/54.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/55.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/56.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/57.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/58.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/59.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/60.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/61.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/62.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/63.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/64.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/65.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/66.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/67.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/68.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/69.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/70.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/71.png?raw=true)
+Code Example
+```
+class Faculty {
+    float total_sal=0, salary=1000;
+}
+class HRA extends Faculty {
+    float hra=2000;
+}
+class DA extends HRA {
+    float da=3000;
+}
+class Science extends DA {
+    float bonus = 4000;
+    public static
+}
+void main(String args[]) {
+    Science obj=new Science();
+    obj.total_sal=obj.salary+obj.hra+obj.da+obj.bonus;
+    System.out.println("Total Salary is:"+obj.total_sal);
+}
+```
+![](https://github.com/jordy33/java/blob/master/inheritance/72.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/73.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/74.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/75.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/76.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/77.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/78.png?raw=true)
