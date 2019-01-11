@@ -6,3 +6,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 2. Variable types [[Here](https://github.com/jordy33/java/wiki/Java-Variables)] 
 3. Inheritance [[here](https://github.com/jordy33/java/wiki/Inheritance-in-Java)]
 4. Method Overriding [[here](https://github.com/jordy33/java/wiki/Method-Overriding)]
+5. Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
