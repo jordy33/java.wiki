@@ -32,6 +32,8 @@
 ![](https://github.com/jordy33/java/blob/master/inheritance/30.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/31.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/32.png?raw=true)
+
+### Code Example
 ```
 public class Vehicle {
 }
@@ -45,4 +47,5 @@ public class TwoWheeler extends Vehicle{
 }
 public class Car extends FourWheeler{
 
-}``
+}
+```
