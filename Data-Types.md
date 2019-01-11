@@ -9,3 +9,18 @@ Primitive data (e.g., number, character)
 Object data (programmer created types)
 
 ![](https://github.com/jordy33/java/blob/master/basic/01.png?raw=true)
+
+boolean: boolean data type represents only one bit of information either true or false . Values of type boolean are not converted implicitly or explicitly (with casts) to any other type. But the programmer can easily write conversion code.
+```
+// A Java program to demonstrate boolean data type 
+class 
+{ 
+	public static void main(String args[]) 
+	{ 
+		boolean b = true;	 
+		if (b == true) 
+			System.out.println("Hi Geek"); 
+	}	 
+} 
+
+```
