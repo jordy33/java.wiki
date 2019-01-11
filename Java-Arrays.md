@@ -47,3 +47,48 @@ public class Main {
 } 
 
 ```
+### This method sorts the specified array using parallel sort.
+```
+// Java program to demonstrate 
+// Array.parallelSort() method 
+
+import java.util.Arrays; 
+
+public class Main { 
+	public static void main(String[] args) 
+	{ 
+
+		// Get the Array 
+		int intArr[] = { 10, 20, 15, 22, 35 }; 
+
+		// To sort the array using parallelSort 
+		Arrays.parallelSort(intArr); 
+
+		System.out.println("Integer Array: "
+						+ Arrays.toString(intArr)); 
+	} 
+} 
+```
+### This method sorts the complete array in ascending order.
+```
+// Java program to demonstrate 
+// Array.sort() method 
+
+import java.util.Arrays; 
+
+public class Main { 
+	public static void main(String[] args) 
+	{ 
+
+		// Get the Array 
+		int intArr[] = { 10, 20, 15, 22, 35 }; 
+
+		// To sort the array using normal sort- 
+		Arrays.sort(intArr); 
+
+		System.out.println("Integer Array: "
+						+ Arrays.toString(intArr)); 
+	} 
+} 
+
+```
