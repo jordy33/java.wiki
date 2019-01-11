@@ -1,7 +1,7 @@
 ### Java Arrays
 ```
 // Java program to demonstrate 
-// Array.fill() method 
+// Array.asList() method 
 
 import java.util.Arrays; 
 
@@ -9,18 +9,15 @@ public class Main {
 	public static void main(String[] args) 
 	{ 
 
-		// Get the Arrays 
+		// Get the Array 
 		int intArr[] = { 10, 20, 15, 22, 35 }; 
 
-		int intKey = 22; 
-
-		Arrays.fill(intArr, intKey); 
-
-		// To fill the arrays 
-		System.out.println("Integer Array on filling: "
-						+ Arrays.toString(intArr)); 
+		// To convert the elements as List 
+		System.out.println("Integer Array as List: "
+						+ Arrays.asList(intArr)); 
 	} 
 } 
+
 
 ```
 ### This method finds and returns the index of the first unmatched element between the two specified arrays.
