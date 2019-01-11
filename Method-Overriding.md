@@ -7,6 +7,25 @@
 ![](https://github.com/jordy33/java/blob/master/override/05.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/override/06.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/override/07.png?raw=true)
+
+### Code Example
+```
+class Vehicle{ 
+    void run(){ 
+        System.out.println("Vehicle is running");
+    } 
+} 
+class Bike extends Vehicle{ 
+    void run(){ 
+        System.out.println("Bike is running safely");
+    } 
+public static void main(String args[]){ 
+        Bike obj = new Bike(); 
+        obj.run(); 
+    } 
+}
+```
+
 ![](https://github.com/jordy33/java/blob/master/override/08.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/override/09.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/override/10.png?raw=true)
