@@ -7,6 +7,7 @@ Java Guide:
 3. Inheritance [[here](https://github.com/jordy33/java/wiki/Inheritance-in-Java)]
 4. Method Overriding [[here](https://github.com/jordy33/java/wiki/Method-Overriding)]
 5. Data Types [[here](https://github.com/jordy33/java/wiki/Data-Types)]
+6. Enumerations [[here](https://github.com/jordy33/java/wiki/Enumerations)]
 . Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
 . Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)]
 . Custom Array Lists [[here](https://github.com/jordy33/java/wiki/Custom-ArrayList-in-Java)]
