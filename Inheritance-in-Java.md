@@ -33,7 +33,7 @@
 ![](https://github.com/jordy33/java/blob/master/inheritance/31.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/32.png?raw=true)
 
-**### Code Example**
+### Code Example**
 ```
 public class Vehicle {
 }
@@ -56,6 +56,23 @@ public class Car extends FourWheeler{
 ![](https://github.com/jordy33/java/blob/master/inheritance/37.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/38.png?raw=true)
 
-**### Code Example**
+### Code Example**
 ```
+class Parent {
+    public void p1() {
+        System.out.println("Parent method");
+    }
+}
+
+public class Child extends Parent {
+    public void c1() {
+        System.out.println("Child method");
+    }
+}
+
+public static void main(String[] args) {
+        Child cobj = new Child();
+        cobj.c1(); //Calling method of Child class cobj.p1(); //Calling method of Parent class
+    }
+}
 ```
