@@ -49,3 +49,7 @@ public class Car extends FourWheeler{
 
 }
 ```
+![](https://github.com/jordy33/java/blob/master/inheritance/33.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/34.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/35.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/36.png?raw=true)
