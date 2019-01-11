@@ -7,3 +7,4 @@ An ArrayList:
 ArrayList <E> list = new ArrayList <> ();
 ```
 E here represents an object datatype e.g. Integer. The Integer class wraps a value of the primitive type int in an object. An object of type Integer contains a single field whose type is int.
+![](https://github.com/jordy33/java/blob/master/arraylist/01.png?raw=true)
