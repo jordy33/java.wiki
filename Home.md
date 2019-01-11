@@ -7,3 +7,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 3. Inheritance [[here](https://github.com/jordy33/java/wiki/Inheritance-in-Java)]
 4. Method Overriding [[here](https://github.com/jordy33/java/wiki/Method-Overriding)]
 5. Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
+6. Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)
