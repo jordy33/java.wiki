@@ -130,7 +130,8 @@ public static void main(String[] args) {
 ![](https://github.com/jordy33/java/blob/master/inheritance/69.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/70.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/71.png?raw=true)
-Code Example
+
+### Code Example
 ```
 class Faculty {
     float total_sal=0, salary=1000;
