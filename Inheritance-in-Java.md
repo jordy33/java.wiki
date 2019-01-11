@@ -5,3 +5,44 @@
 ![](https://github.com/jordy33/java/blob/master/inheritance/03.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/04.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/05.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/06.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/07.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/08.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/09.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/10.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/11.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/12.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/13.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/14.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/15.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/16.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/17.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/18.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/19.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/20.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/21.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/22.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/23.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/24.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/25.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/26.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/27.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/28.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/29.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/30.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/31.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/32.png?raw=true)
+```
+public class Vehicle {
+}
+
+
+public class FourWheeler extends Vehicle{
+
+}
+public class TwoWheeler extends Vehicle{
+
+}
+public class Car extends FourWheeler{
+
+}``
