@@ -92,3 +92,21 @@ public static void main(String[] args) {
 ![](https://github.com/jordy33/java/blob/master/inheritance/50.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/51.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/52.png?raw=true)
+
+### Code Example
+```
+class Parent {
+    int id=11; 
+    String name="Adil"; 
+} 
+public class Child extends Parent {
+    public void display() {
+        System.out.println("ID is: " + id);
+        System.out.println("Name is: " + name);
+    }
+}
+public static void main(String[] args) { 
+    Child obj = new Child(); 
+    obj.display(); 
+} 
+```
