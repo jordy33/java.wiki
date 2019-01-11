@@ -72,7 +72,8 @@ public class Child extends Parent {
 
 public static void main(String[] args) {
         Child cobj = new Child();
-        cobj.c1(); //Calling method of Child class cobj.p1(); //Calling method of Parent class
+        cobj.c1(); //Calling method of Child class 
+        cobj.p1(); //Calling method of Parent class
     }
 }
 ```
