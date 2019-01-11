@@ -33,7 +33,7 @@
 ![](https://github.com/jordy33/java/blob/master/inheritance/31.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/32.png?raw=true)
 
-### Code Example
+**### Code Example**
 ```
 public class Vehicle {
 }
@@ -53,3 +53,9 @@ public class Car extends FourWheeler{
 ![](https://github.com/jordy33/java/blob/master/inheritance/34.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/35.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/inheritance/36.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/37.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/inheritance/38.png?raw=true)
+
+**### Code Example**
+```
+```
