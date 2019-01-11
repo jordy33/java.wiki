@@ -7,3 +7,5 @@ Java is statically typed and also a strongly typed language because in Java, eac
 
 Primitive data (e.g., number, character)
 Object data (programmer created types)
+
+![](https://github.com/jordy33/java/blob/master/basic/01.png?raw=true)
