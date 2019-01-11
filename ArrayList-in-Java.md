@@ -92,9 +92,6 @@ class Test
 	// allowed 
 		int[] array = new int[3]; 
 
-		// allowed, however, need to be intialized 
-		Test[] array1 = new Test[3]; 
-
 		// not allowed (Uncommenting below line causes 
 		// compiler error) 
 		// ArrayList<char> arrL = new ArrayList<char>(); 
