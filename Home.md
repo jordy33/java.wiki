@@ -8,3 +8,5 @@ Java Guide:
 4. Method Overriding [[here](https://github.com/jordy33/java/wiki/Method-Overriding)]
 5. Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
 6. Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)]
+7. Custom Array Lists [[here](https://github.com/jordy33/java/wiki/Custom-ArrayList-in-Java)]
+
