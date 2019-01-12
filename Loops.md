@@ -12,7 +12,31 @@ while (boolean condition)
    loop statements...
 }
 ```
-
+*While loop starts with the checking of condition. If it evaluated to true, then the loop body statements are executed otherwise first statement following the loop is executed. For this reason it is also called Entry control loop
+*Once the condition is evaluated to true, the statements in the loop body are executed. Normally the statements contain an update value for the variable being processed for the next iteration.
+*When the condition becomes false, the loop terminates which marks the end of its life cycle.
 ![](https://github.com/jordy33/java/blob/master/basic/02.png?raw=true)
+```
+// Java program to illustrate while loop 
+class whileLoopDemo 
+{ 
+	public static void main(String args[]) 
+	{ 
+		int x = 1; 
+
+		// Exit when x becomes greater than 4 
+		while (x <= 4) 
+		{ 
+			System.out.println("Value of x:" + x); 
+
+			// Increment the value of x for 
+			// next iteration 
+			x++; 
+		} 
+	} 
+} 
+
+```
+
 ---------
-![](https://github.com/jordy33/java/blob/master/basic/04.png?raw=true)
+![](https://github.com/jordy33/java/blob/master/basic/03.png?raw=true)
