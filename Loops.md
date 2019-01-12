@@ -12,3 +12,7 @@ while (boolean condition)
    loop statements...
 }
 ```
+
+![](https://github.com/jordy33/java/blob/master/basic/02.png?raw=true)
+---------
+![](https://github.com/jordy33/java/blob/master/basic/04.png?raw=true)
