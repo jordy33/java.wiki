@@ -10,7 +10,7 @@ Java Guide:
 6. Enumerations [[here](https://github.com/jordy33/java/wiki/Enumerations)]
 7. Loops [[here](https://github.com/jordy33/java/wiki/Loops)]
 8. Decision Making [[here](https://github.com/jordy33/java/wiki/Decision-Making-in-Java)]
-. Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
-. Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)]
-. Custom Array Lists [[here](https://github.com/jordy33/java/wiki/Custom-ArrayList-in-Java)]
+9. Arrays [[here](https://github.com/jordy33/java/wiki/Java-Arrays)]
+10. Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)]
+11. Custom Array Lists [[here](https://github.com/jordy33/java/wiki/Custom-ArrayList-in-Java)]
 
