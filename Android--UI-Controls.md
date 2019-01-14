@@ -41,3 +41,14 @@ There are number of UI controls provided by Android that allow you to build the 
 
 ![](https://github.com/jordy33/java/blob/master/controls/03.png?raw=true)
 ![](https://github.com/jordy33/java/blob/master/controls/04.png?raw=true)
+
+Create UI Controls
+Input controls are the interactive components in your app's user interface. Android provides a wide variety of controls you can use in your UI, such as buttons, text fields, seek bars, check box, zoom buttons, toggle buttons, and many more.
+
+To create an instance of the Control object and capture it from the layout, use the following:
+
+```
+TextView myText = (TextView) findViewById(R.id.text_id);
+EditText eco_number = (EditText) findViewById(R.id.eco);
+```
+
