@@ -81,3 +81,11 @@ public class MainActivity extends ActionBarActivity {
    }
 }
 ```
+
+
+Another form to detect Events in a button is fill the onClick with a function and then put the following relative code:
+
+```
+public void whatIputonClick (View v) {
+}
+```
