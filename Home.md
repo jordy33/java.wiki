@@ -14,4 +14,5 @@ Java Guide:
 10. Array List [[here](https://github.com/jordy33/java/wiki/ArrayList-in-Java)]
 11. Custom Array Lists [[here](https://github.com/jordy33/java/wiki/Custom-ArrayList-in-Java)]
 12. Android Activities [[here](https://github.com/jordy33/java/wiki/Android--Activities)]
+13. Android UI Controls [[here](https://github.com/jordy33/java/wiki/Android--UI-Controls)]
 
