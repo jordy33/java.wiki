@@ -40,7 +40,7 @@ III. Create Class for Table inherit from SugarRecord
 
 **Note: Please retain the default constructor.**
 ```
-public class Book extends SugarRecord< {
+public class Book extends SugarRecord {
   String title;
   String edition;
 
