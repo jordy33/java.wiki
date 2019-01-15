@@ -12,7 +12,7 @@ Replace DATABASE with your database name.
 ```
 <application
         android:name="com.orm.SugarApp"
-        android:allowBackup="true" >
+        >
         <meta-data
             android:name="DATABASE"
             android:value="jupiter.db" />
