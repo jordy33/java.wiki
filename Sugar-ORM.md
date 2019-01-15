@@ -21,6 +21,8 @@ II. Edit Manifest.xml
 
 **Replace DATABASE with your database name.**
 
+Otherwise Sugar ORM wont work
+
 
 ```
 <application
