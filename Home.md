@@ -16,5 +16,6 @@ Java Guide:
 12. Android Activities [[here](https://github.com/jordy33/java/wiki/Android--Activities)]
 13. Android UI Controls [[here](https://github.com/jordy33/java/wiki/Android--UI-Controls)]
 14. Android Event Handling [[here](https://github.com/jordy33/java/wiki/Android-Event-Handling)]
+15. Sugar ORM [[here](https://github.com/jordy33/java/wiki/Sugar-ORM)]
 
 
