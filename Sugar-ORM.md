@@ -69,7 +69,40 @@ public class Book extends SugarRecord {
 }
 ```
 
+CRUD WITH SUGAR
+
+Create a Record:
+```
+Book book = new Book("Hamlet", "First Edition");
+book.save();
+```
+
+Update a Record:
+```
+Book book = Book.findById(Book.class, 1);
+if (book != null){
+   book.edition = "Second";
+   book.save();
+}
+```
+or
+```
+List<Book> scopeBooks = Book.find(Book.class, "title = ? and edition = ?", "Hamlet", "First Edition");
+for (Book currentBook:scopeBooks){
+  currentBook.edition="Second";
+  currentBook.save();
+}
+```
+Delete a Record:
+```
+Book book = Book.findById(Book.class, 1);
+book.delete();
+```
 List all elements:
 ```
 List<Book> books = Book.listAll(Book.class);
+for (Book currentBook:books){
+    Log.d("Info",currentBook.getTitle());
+    Log.d("Info",currentBook.getEdition());
+}
 ```
