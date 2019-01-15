@@ -1,5 +1,5 @@
 ### Toast notifications
 
 ```
-Toast.makeText(this, "Empty", Toast.LENGTH_LONG).show();
+Toast.makeText(this, "Message", Toast.LENGTH_LONG).show();
 ```
