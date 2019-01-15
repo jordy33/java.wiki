@@ -68,3 +68,8 @@ public class Book extends SugarRecord {
   }
 }
 ```
+
+List all elements:
+```
+List<Book> books = Book.listAll(Book.class);
+```
