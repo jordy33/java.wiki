@@ -3,7 +3,13 @@
 I. Gradle:
 
 ```
-compile 'com.github.satyan:sugar:1.4'
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:support-v4:24.2.0'
+    // Important - the CameraSource implementation in this project requires version 8.1 or higher.
+    compile 'com.google.android.gms:play-services-vision:9.4.0+'
+    compile 'com.android.support:design:24.2.0'
+    compile 'com.github.satyan:sugar:1.4'
 ```
 
 II. Edit Manifest.xml
