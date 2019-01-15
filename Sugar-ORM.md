@@ -14,7 +14,7 @@ I. Gradle:
 
 II. Edit Manifest.xml
 
-****!!!!IMPORTANT!!!!
+**** IMPORTANT !!!!
 
 Replace DOMAIN_PACKAGE_NAME value with your company domain in reverse and the app name:
 Replace DATABASE with your database name.
