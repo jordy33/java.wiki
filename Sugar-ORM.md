@@ -1,12 +1,12 @@
 ### Sugar ORM
 
-Gradle:
+I. Gradle:
 
 ```
 compile 'com.github.satyan:sugar:1.4'
 ```
 
-Edit Manifest.xml
+II. Edit Manifest.xml
 Replace DOMAIN_PACKAGE_NAME value with your company domain in reverse and the app name:
 Replace DATABASE with your database name.
 ```
@@ -34,4 +34,21 @@ Replace DATABASE with your database name.
             </intent-filter>
         </activity>
     </application>
+```
+
+III. Create Class for Table inherit from SugarRecord
+**Note: Please retain the default constructor.**
+```
+public class Book extends SugarRecord< {
+  String title;
+  String edition;
+
+  public Book(){
+  }
+
+  public Book(String title, String edition){
+    this.title = title;
+    this.edition = edition;
+  }
+}
 ```
