@@ -18,4 +18,6 @@ Intent intent = new Intent(this, SecondActivity.class);
 ```
 Place the cursor on Intent and press Alt-Enter (Option-Enter on the Mac) to add an import for the Intent class.
 Call the startActivity() method with the new intent as the argument.
+```
 startActivity(intent);
+```
