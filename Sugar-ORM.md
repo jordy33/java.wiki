@@ -106,3 +106,12 @@ for (Book currentBook:books){
     Log.d("Info",currentBook.getEdition());
 }
 ```
+
+Query
+```
+List<Book> myQuerybooks = Book.findWithQuery(Book.class, "Select * from Book where title = ?", "Hamlet");
+for (Book currentBook:myQuerybooks){
+    Log.d("Info",currentBook.getTitle());
+    Log.d("Info",currentBook.getEdition());
+}
+```
