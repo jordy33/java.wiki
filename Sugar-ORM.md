@@ -1,4 +1,6 @@
 ### Sugar ORM
+0. Disable instant run in android studio.
+File | Settings | Build, Execution, Deployment | Instant Run
 
 I. Gradle:
 
