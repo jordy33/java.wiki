@@ -198,5 +198,65 @@ public class MainActivity extends AppCompatActivity {
 }
 
 ```
+### Create a new empty Activity. Use the name BooksListActivity:
+Modify the activity_book_list.xml in res/layout with the following code:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/activity_main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".BooksListActivity">
 
+<android.support.v7.widget.RecyclerView
+    android:id="@+id/books_recycler"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:scrollbars="none" />
+
+</RelativeLayout>
+```
+### Modify BooksListActivity.java with the following code:
+```
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.support.v7.widget.GridLayoutManager;
+import android.support.v7.widget.RecyclerView;
+import android.view.View;
+import android.widget.Toast;
+
+import java.util.List;
+
+public class BooksListActivity extends AppCompatActivity {
+    private RecyclerView recyclerView;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_book_list);
+        recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
+
+        GridLayoutManager mGrid = new GridLayoutManager(this, 1);
+        recyclerView.setLayoutManager(mGrid);
+        recyclerView.setHasFixedSize(true);
+
+        List<Book> books = Book.listAll(Book.class);
+        BooksAdapter mAdapter = new BooksAdapter(this, books);
+        recyclerView.setAdapter(mAdapter);
+
+        //Listener
+        recyclerView.addOnItemTouchListener(new BooksTouchListener(getApplicationContext(), new BooksTouchListener.OnItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+                //Place item click action here
+                List<Book> books = Book.listAll(Book.class);
+                Toast.makeText(getApplicationContext(),"You clicked: "+books.get(position).getTitle(),Toast.LENGTH_SHORT).show();
+            }
+        }));
+
+    }
+}
+
+```
 ⁨app⁩ ▸ ⁨src⁩ ▸ ⁨main⁩ ▸ ⁨res⁩ ▸ ⁨drawable⁩
