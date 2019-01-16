@@ -22,6 +22,40 @@ and the meta-data
             android:value="mx.com.madd.your_app_name" />
 ```
 
+### Create Table Class:
+
+```
+import com.orm.SugarRecord;
+
+public class Book extends SugarRecord {
+    String title;
+    String edition;
+
+    public Book(){
+    }
+
+    public Book(String title, String edition){
+        this.title = title;
+        this.edition = edition;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getEdition() {
+        return edition;
+    }
+
+    public void setEdition(String edition) {
+        this.edition = edition;
+    }
+}
+```
 Modify the activity_main.xml with the following code:
 ```
 <?xml version="1.0" encoding="utf-8"?>
