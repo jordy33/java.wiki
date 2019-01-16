@@ -334,7 +334,7 @@ public class BooksAdapter extends RecyclerView.Adapter<BooksViewHolder> {
 
 }
 ```
-### Create BooksListActivity
+### Create BooksListActivity.java
 ```
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -449,3 +449,4 @@ Add greenbook.png from images to the following directory:
 ⁨app⁩ ▸ ⁨src⁩ ▸ ⁨main⁩ ▸ ⁨res⁩ ▸ ⁨drawable⁩
 ```
 **Important do not use drawable-v24 directory**
+
