@@ -25,10 +25,10 @@ tools:context=".MainActivity">
 </android.support.v7.widget.RecyclerView>
 </RelativeLayout>
 ```
-Create another Layout Resource file for holding RecyclerView data.
-
+**Create another Layout Resource file for holding RecyclerView data.**
+```
 Right click layout => New => Layout Resource File and name it fruits_list_data.
-
+```
 Copy and Paste the code below to your fruits_list_data file.
 
 ```
