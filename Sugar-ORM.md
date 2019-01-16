@@ -100,6 +100,12 @@ for (Book currentBook:scopeBooks){
 Book book = Book.findById(Book.class, 1);
 book.delete();
 ```
+
+**Delete All Records**
+```
+ Book.deleteAll(Book.class);
+```
+
 **List all elements:**
 ```
 List<Book> books = Book.listAll(Book.class);
