@@ -450,3 +450,53 @@ Add greenbook.png from images to the following directory:
 ```
 **Important do not use drawable-v24 directory**
 
+IN res directory go to layout. Right click New-Layout-Resource-file and create books_layout.xml
+Insert the following code:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="4dp"
+    android:layout_marginTop="4dp"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:padding="10dp"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/fImage"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/greenbook" />
+
+        <TextView
+            android:id="@+id/book_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="15dp"
+            android:layout_toRightOf="@+id/fImage"
+            android:text="Hamlet"
+            android:textColor="#212121"
+            android:textSize="24dp" />
+
+        <TextView
+            android:id="@+id/book_edition"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignLeft="@+id/book_title"
+            android:layout_below="@+id/book_title"
+            android:text="First"
+            android:textSize="20dp"
+            android:textStyle="normal|italic" />
+    </RelativeLayout>
+</LinearLayout>
+```
