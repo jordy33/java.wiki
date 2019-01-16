@@ -83,7 +83,9 @@ copy to res/drawable
 ```
 
 **Creating Model class**
+
 Create a new java class and name it Fruits, This class will be used for storing and getting our RecyclerView Items.
+
 Copy and Paste the code below in Fruits.java class
 ```
 public class Fruits {
