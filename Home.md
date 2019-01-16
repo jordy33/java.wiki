@@ -19,5 +19,6 @@ Java Guide:
 15. Create and Start Activities[[here]( https://github.com/jordy33/java/wiki/Create-and-Start-Activities)]
 16. Toast Notifications [[here](https://github.com/jordy33/java/wiki/Toast-Notifications)]
 17. Sugar ORM [[here](https://github.com/jordy33/java/wiki/Sugar-ORM)]
+18. Android RecyclerView with OnItemClickListener [[here](https://github.com/jordy33/java/wiki/Android-RecyclerView-with-OnItemClickListener)]
 
 
