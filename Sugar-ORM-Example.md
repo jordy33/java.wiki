@@ -293,4 +293,159 @@ public class BooksListActivity extends AppCompatActivity {
 }
 
 ```
+
+### Create BooksAdapter.java
+```
+import android.content.Context;
+import android.support.v7.widget.RecyclerView;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import java.util.List;
+
+public class BooksAdapter extends RecyclerView.Adapter<BooksViewHolder> {
+    private Context context;
+    private List<Book> bookObject;
+
+    public BooksAdapter(Context context, List<Book> bookObject) {
+        this.context = context;
+        this.bookObject = bookObject;
+    }
+
+    @Override
+    public BooksViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View layoutView = LayoutInflater.from(parent.getContext()).inflate(R.layout.books_layout, parent, false);
+        return new BooksViewHolder(layoutView);
+    }
+
+    @Override
+    public void onBindViewHolder(BooksViewHolder holder, int position) {
+        final Book currentBook = bookObject.get(position);
+        holder.bookTitle.setText(currentBook.getTitle());
+        holder.bookEdition.setText(currentBook.getEdition());
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return bookObject.size();
+    }
+
+}
+```
+### Create BooksListActivity
+```
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.support.v7.widget.GridLayoutManager;
+import android.support.v7.widget.RecyclerView;
+import android.view.View;
+import android.widget.Toast;
+
+import java.util.List;
+
+public class BooksListActivity extends AppCompatActivity {
+    private RecyclerView recyclerView;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_book_list);
+        recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
+
+        GridLayoutManager mGrid = new GridLayoutManager(this, 1);
+        recyclerView.setLayoutManager(mGrid);
+        recyclerView.setHasFixedSize(true);
+
+        List<Book> books = Book.listAll(Book.class);
+        BooksAdapter mAdapter = new BooksAdapter(this, books);
+        recyclerView.setAdapter(mAdapter);
+
+        //Listener
+        recyclerView.addOnItemTouchListener(new BooksTouchListener(getApplicationContext(), new BooksTouchListener.OnItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+                //Place item click action here
+                List<Book> books = Book.listAll(Book.class);
+                Toast.makeText(getApplicationContext(),"You clicked: "+books.get(position).getTitle(),Toast.LENGTH_SHORT).show();
+            }
+        }));
+
+    }
+}
+```
+
+### Create BooksViewHolder.java
+
+```
+import android.support.v7.widget.RecyclerView;
+import android.view.View;
+import android.widget.TextView;
+
+public class BooksViewHolder extends RecyclerView.ViewHolder {
+    public TextView bookTitle;
+    public TextView bookEdition;
+    public View mItemView;
+
+
+    public BooksViewHolder(View itemView) {
+        super(itemView);
+        mItemView = itemView;
+        bookTitle = (TextView)itemView.findViewById(R.id.book_title);
+        bookEdition = (TextView)itemView.findViewById(R.id.book_edition);
+    }
+}
+```
+
+### Create BooksTouchListener
+```
+import android.content.Context;
+import android.support.v7.widget.RecyclerView;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+
+public class BooksTouchListener implements RecyclerView.OnItemTouchListener {
+
+    OnItemClickListener mListener;
+
+    public interface OnItemClickListener {
+        public void onItemClick(View view, int position);
+    }
+
+    GestureDetector mGestureDetector;
+
+    public BooksTouchListener(Context context, OnItemClickListener listener) {
+        mListener = listener;
+        mGestureDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onSingleTapUp(MotionEvent e) {
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(RecyclerView view, MotionEvent e) {
+        View childView = view.findChildViewUnder(e.getX(), e.getY());
+        if (childView != null && mListener != null && mGestureDetector.onTouchEvent(e)) {
+            mListener.onItemClick(childView, view.getChildAdapterPosition(childView));
+        }
+        return false;
+    }
+
+    @Override
+    public void onTouchEvent(RecyclerView view, MotionEvent motionEvent) {
+    }
+
+    @Override
+    public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) {
+
+    }
+}
+```
+Add greenbook.png from images to the following directory:
+```
 ⁨app⁩ ▸ ⁨src⁩ ▸ ⁨main⁩ ▸ ⁨res⁩ ▸ ⁨drawable⁩
+```
+**Important do not use drawable-v24 directory**
