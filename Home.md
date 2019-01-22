@@ -20,5 +20,6 @@ Java Guide:
 16. Toast Notifications [[here](https://github.com/jordy33/java/wiki/Toast-Notifications)]
 17. Sugar ORM [[here](https://github.com/jordy33/java/wiki/Sugar-ORM)]
 18. Android RecyclerView with OnItemClickListener [[here](https://github.com/jordy33/java/wiki/Android-RecyclerView-with-OnItemClickListener)]
+19. Sugar-ORM-Example [[here](https://github.com/jordy33/java/wiki/Sugar-ORM-Example)]
 
 
