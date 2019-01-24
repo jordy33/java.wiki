@@ -299,7 +299,7 @@ _Add the following:_
 </menu>
 ```
 ### 8 Add new Empty Activity BooksAddActivity
-_Edit activity_books_add and insert the following:_
+_Edit activity_books_add.xml and insert the following:_
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
