@@ -283,7 +283,7 @@ Insert the following code:
 </LinearLayout>
 ```
 
-### 7. Add folder menu in res and add menu_mail.xml
+### 7. Add folder menu in res and add menu_main.xml
 _Add the following:_
 ```
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
