@@ -151,48 +151,8 @@ public class BooksAdapter extends RecyclerView.Adapter<BooksViewHolder> {
 
 }
 ```
-### 5.Create BooksListActivity.java
-```
-import android.support.v7.app.AppCompatActivity;
-import android.os.Bundle;
-import android.support.v7.widget.GridLayoutManager;
-import android.support.v7.widget.RecyclerView;
-import android.view.View;
-import android.widget.Toast;
 
-import java.util.List;
-
-public class BooksListActivity extends AppCompatActivity {
-    private RecyclerView recyclerView;
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_book_list);
-        recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
-
-        GridLayoutManager mGrid = new GridLayoutManager(this, 1);
-        recyclerView.setLayoutManager(mGrid);
-        recyclerView.setHasFixedSize(true);
-
-        List<Book> books = Book.listAll(Book.class);
-        BooksAdapter mAdapter = new BooksAdapter(this, books);
-        recyclerView.setAdapter(mAdapter);
-
-        //Listener
-        recyclerView.addOnItemTouchListener(new BooksTouchListener(getApplicationContext(), new BooksTouchListener.OnItemClickListener() {
-            @Override
-            public void onItemClick(View view, int position) {
-                //Place item click action here
-                List<Book> books = Book.listAll(Book.class);
-                Toast.makeText(getApplicationContext(),"You clicked: "+books.get(position).getTitle(),Toast.LENGTH_SHORT).show();
-            }
-        }));
-
-    }
-}
-```
-
-### 6.Create BooksViewHolder.java
+### 5.Create BooksViewHolder.java
 
 ```
 import android.support.v7.widget.RecyclerView;
@@ -214,7 +174,7 @@ public class BooksViewHolder extends RecyclerView.ViewHolder {
 }
 ```
 
-### Create BooksTouchListener
+### 6.Create BooksTouchListener
 ```
 import android.content.Context;
 import android.support.v7.widget.RecyclerView;
