@@ -312,13 +312,13 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
-
+    String msg = "Info";
+    BooksAdapter mAdapter;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-
+        
         recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
 
         GridLayoutManager mGrid = new GridLayoutManager(this, 1);
@@ -326,7 +326,7 @@ public class MainActivity extends AppCompatActivity {
         recyclerView.setHasFixedSize(true);
 
         List<Book> books = Book.listAll(Book.class);
-        BooksAdapter mAdapter = new BooksAdapter(this, books);
+        mAdapter = new BooksAdapter(this, books);
         recyclerView.setAdapter(mAdapter);
 
         //Listener
@@ -338,7 +338,9 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(),"You clicked: "+books.get(position).getTitle(),Toast.LENGTH_SHORT).show();
             }
         }));
+
     }
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -363,5 +365,23 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+
+    /** Called when the activity has become visible. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(msg, "The onResume() event");
+        List<Book> books = Book.listAll(Book.class);
+        mAdapter = new BooksAdapter(this, books);
+        mAdapter.notifyDataSetChanged();
+        recyclerView.setAdapter(mAdapter);
+
+    }
+    
 }
+```
+
+### 9. Modify Onclick listener
+```
+
 ```
