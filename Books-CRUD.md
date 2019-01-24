@@ -416,17 +416,24 @@ public class BooksAddActivity extends AppCompatActivity {
 }
 
 ```
+### Copy trashcan.png to the Drawable directory in res.
+
 ### 10.Modify MainActivity.java
 _Insert the following:_
 ```
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.os.Bundle;
-import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.support.v7.widget.helper.ItemTouchHelper;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.util.Log;
@@ -441,12 +448,14 @@ public class MainActivity extends AppCompatActivity {
     BooksAdapter mAdapter;
     String msg = "Info";
     int pointer;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
+        recyclerView = (RecyclerView) findViewById(R.id.books_recycler);
 
         GridLayoutManager mGrid = new GridLayoutManager(this, 1);
         recyclerView.setLayoutManager(mGrid);
@@ -455,40 +464,99 @@ public class MainActivity extends AppCompatActivity {
         List<Book> books = Book.listAll(Book.class);
         mAdapter = new BooksAdapter(this, books);
         recyclerView.setAdapter(mAdapter);
+        context=getApplicationContext();
 
-        //Listener
+        //
+        //Click Listener
+        //
+
         recyclerView.addOnItemTouchListener(new BooksTouchListener(getApplicationContext(), new BooksTouchListener.OnItemClickListener() {
             @Override
             public void onItemClick(View view, int position) {
                 //Place item click action here
-                pointer=position;
-                AlertDialog alertDialog = new AlertDialog.Builder(MainActivity.this).create();
-                alertDialog.setTitle("Delete entry");
-                alertDialog.setMessage("Are you sure you want to delete this entry?");
-                pointer=position;
-                alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, "NO",
-                        new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int which) {
-                                dialog.dismiss();
-                            }
-                        });
-                alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "YES",
-                        new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int which) {
-                                Book book = Book.findById(Book.class, pointer);
-                                book.delete();
-                                List<Book> books = Book.listAll(Book.class);
-                                mAdapter = new BooksAdapter(context, books);
-                                mAdapter.notifyDataSetChanged();
-                                recyclerView.setAdapter(mAdapter);
-                                dialog.dismiss();
-                            }
-                        });
-                alertDialog.show();
-                //
+                pointer = position;
+                List<Book> books = Book.listAll(Book.class);
+                String title=books.get(pointer).getTitle();
+                String edition=books.get(pointer).getEdition();
+                Log.d(msg,"send:"+title);
+                Log.d(msg,"send:"+edition);
+                Long record_id=books.get(pointer).getId();
+                Intent myIntent = new Intent(MainActivity.this, BooksEditActivity.class);
+                myIntent.putExtra("title",title);
+                myIntent.putExtra("edition",edition);
+                myIntent.putExtra("id",Long.toString(record_id));
+                startActivity(myIntent);
             }
         }));
 
+
+        //
+        // Swipe Listener
+        //
+
+        ItemTouchHelper.SimpleCallback simpleCallbackItemTouchHelper = new ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT){
+
+            @Override
+            public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
+
+                final int fromPosition = viewHolder.getAdapterPosition();
+                final int toPosition = target.getAdapterPosition();
+
+                return false;
+            }
+
+            @Override
+            public void onSwiped(RecyclerView.ViewHolder viewHolder, int direction) {
+                int position = viewHolder.getAdapterPosition();
+
+                if (direction == ItemTouchHelper.LEFT){
+                    Log.d(msg,"Left");
+                    List<Book> books = Book.listAll(Book.class);
+                    String title=books.get(pointer).getTitle();
+                    List<Book> myQuerybooks = Book.findWithQuery(Book.class, "Select * from Book where title = ?", title);
+                    for (Book currentBook:myQuerybooks){
+                        currentBook.delete();
+                    }
+                    books = Book.listAll(Book.class);
+                    mAdapter = new BooksAdapter(context, books);
+                    mAdapter.notifyDataSetChanged();
+                    recyclerView.setAdapter(mAdapter);
+                } else {
+                    Log.d(msg,"Right");
+                }
+            }
+
+            @Override
+            public void onChildDraw(Canvas c, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
+                Paint p = new Paint();
+                Bitmap icon;
+                if(actionState == ItemTouchHelper.ACTION_STATE_SWIPE){
+
+                    View itemView = viewHolder.itemView;
+                    float height = (float) itemView.getBottom() - (float) itemView.getTop();
+                    float width = height / 3;
+
+                    if(dX > 0){
+                        p.setColor(Color.parseColor("#388E3C"));
+                        RectF background = new RectF((float) itemView.getLeft(), (float) itemView.getTop(), dX,(float) itemView.getBottom());
+                        c.drawRect(background,p);
+                        icon = BitmapFactory.decodeResource(getResources(), R.drawable.trashcan);
+                        RectF icon_dest = new RectF((float) itemView.getLeft() + width ,(float) itemView.getTop() + width,(float) itemView.getLeft()+ 2*width,(float)itemView.getBottom() - width);
+                        c.drawBitmap(icon,null,icon_dest,p);
+                    } else {
+                        p.setColor(Color.parseColor("#D32F2F"));
+                        RectF background = new RectF((float) itemView.getRight() + dX, (float) itemView.getTop(),(float) itemView.getRight(), (float) itemView.getBottom());
+                        c.drawRect(background,p);
+                        icon = BitmapFactory.decodeResource(getResources(), R.drawable.trashcan);
+                        RectF icon_dest = new RectF((float) itemView.getRight() - 2*width ,(float) itemView.getTop() + width,(float) itemView.getRight() - width,(float)itemView.getBottom() - width);
+                        c.drawBitmap(icon,null,icon_dest,p);
+                    }
+                }
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+            }
+        };
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(simpleCallbackItemTouchHelper);
+        itemTouchHelper.attachToRecyclerView(recyclerView);
     }
 
 
@@ -516,7 +584,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    /** Called when the activity has become visible. */
+    /**
+     * Called when the activity has become visible.
+     */
     @Override
     protected void onResume() {
         super.onResume();
@@ -530,3 +600,137 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
+### 11.Create New Activity BooksEditActivity
+_Modify BooksEditActivity with the following:_
+
+```
+import android.content.Intent;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class BooksEditActivity extends AppCompatActivity {
+    EditText title;
+    EditText edition;
+    String title_parameter;
+    String edition_parameter;
+    String id_parameter;
+    String msg = "Info";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_books_edit);
+        title = (EditText) findViewById(R.id.title);
+        edition = (EditText) findViewById(R.id.edition);
+        Intent myIntent = getIntent(); // gets the previously created intent
+        title_parameter = myIntent.getStringExtra("title"); // will return "FirstKeyValue"
+        edition_parameter= myIntent.getStringExtra("edition");
+        id_parameter= myIntent.getStringExtra("id");
+        Log.d(msg,"receive:"+title_parameter);
+        Log.d(msg,"receive:"+edition_parameter);
+        Log.d(msg,"receive:"+id_parameter);
+        title.setText(title_parameter);
+        edition.setText(edition_parameter);
+    }
+    public void modifyBook (View v){
+        String mytitle =  title.getText().toString();
+        String myedition =  edition.getText().toString();
+        if (mytitle.length()>0 && myedition.length()>0){
+            Book book = Book.findById(Book.class, Long.valueOf(id_parameter));
+            book.title = mytitle; // modify the values
+            book.edition = myedition;
+            book.save();
+            Toast.makeText(this, "Record modified", Toast.LENGTH_LONG).show();
+            title.setText("");
+            edition.setText("");
+            finish();
+        }
+
+
+    }
+}
+```
+_Modify activity_books_edit with the following:_
+```
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="28dp"
+        android:text="Title:"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="56dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:text="Edition:"
+        app:layout_constraintEnd_toStartOf="@+id/edition"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <EditText
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/textView"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/edition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="60dp"
+        android:layout_marginRight="60dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/title" />
+
+    <Button
+        android:id="@+id/save"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginBottom="8dp"
+        android:onClick="modifyBook"
+        android:text="Save"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</android.support.constraint.ConstraintLayout>
+```
