@@ -313,8 +313,9 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
-    String msg = "Info";
     BooksAdapter mAdapter;
+    String msg = "Info";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -382,7 +383,3 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
-### 9. Modify Onclick listener
-```
-
-```
