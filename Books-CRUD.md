@@ -379,8 +379,44 @@ _Edit activity_books_add.xml and insert the following:_
 
 </android.support.constraint.ConstraintLayout>
 ```
+### Modify BooksAddActivity.java
+_Insert the following_
+```
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 
-### 9 Modify MainActivity.java
+public class BooksAddActivity extends AppCompatActivity {
+    EditText title;
+    EditText edition;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_books_add);
+        title = (EditText) findViewById(R.id.title);
+        edition = (EditText) findViewById(R.id.edition);
+    }
+
+    public void addBook (View v){
+        String mytitle =  title.getText().toString();
+        String myedition =  edition.getText().toString();
+        if (mytitle.length()>0 && myedition.length()>0){
+            Book book = new Book(mytitle, myedition);
+            book.save();
+            Toast.makeText(this, "Record created", Toast.LENGTH_LONG).show();
+            title.setText("");
+            edition.setText("");
+            finish();
+        }
+
+
+    }
+}
+
+```
+### 10 Modify MainActivity.java
 _Insert the following:_
 ```
 import android.content.Context;
