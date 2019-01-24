@@ -379,7 +379,7 @@ _Edit activity_books_add.xml and insert the following:_
 
 </android.support.constraint.ConstraintLayout>
 ```
-### Modify BooksAddActivity.java
+### 9.Modify BooksAddActivity.java
 _Insert the following_
 ```
 import android.support.v7.app.AppCompatActivity;
@@ -416,7 +416,7 @@ public class BooksAddActivity extends AppCompatActivity {
 }
 
 ```
-### 10 Modify MainActivity.java
+### 10.Modify MainActivity.java
 _Insert the following:_
 ```
 import android.content.Context;
