@@ -31,6 +31,10 @@ Otherwise Sugar ORM wont work
 
 ```
 <application
+        .
+        .
+        .
+        .
         android:name="com.orm.SugarApp"
         >
         <meta-data
