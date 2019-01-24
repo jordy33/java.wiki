@@ -34,7 +34,7 @@ Otherwise Sugar ORM wont work
         >
         <meta-data
             android:name="DATABASE"
-            android:value="jupiter.db" />
+            android:value="books.db" />
         <meta-data
             android:name="VERSION"
             android:value="2" />
@@ -43,7 +43,7 @@ Otherwise Sugar ORM wont work
             android:value="true" />
         <meta-data
             android:name="DOMAIN_PACKAGE_NAME"
-            android:value="mx.com.madd.MyAppName" />
+            android:value="mx.com.madd.Books" />
 
         <activity android:name=".MainActivity">
             <intent-filter>
