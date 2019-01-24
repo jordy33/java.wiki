@@ -298,8 +298,11 @@ _Add the following:_
 ### 8 Modify MainActivity.java
 _Insert the following:_
 ```
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.RecyclerView;
@@ -307,20 +310,21 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.util.Log;
 import android.view.View;
-import android.widget.Toast;
+
 
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+    Context context;
     private RecyclerView recyclerView;
     BooksAdapter mAdapter;
     String msg = "Info";
-
+    int pointer;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        
+
         recyclerView = (RecyclerView)findViewById(R.id.books_recycler);
 
         GridLayoutManager mGrid = new GridLayoutManager(this, 1);
@@ -336,8 +340,31 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onItemClick(View view, int position) {
                 //Place item click action here
-                List<Book> books = Book.listAll(Book.class);
-                Toast.makeText(getApplicationContext(),"You clicked: "+books.get(position).getTitle(),Toast.LENGTH_SHORT).show();
+                pointer=position;
+                AlertDialog alertDialog = new AlertDialog.Builder(MainActivity.this).create();
+                alertDialog.setTitle("Delete entry");
+                alertDialog.setMessage("Are you sure you want to delete this entry?");
+                pointer=position;
+                alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, "NO",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        });
+                alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "YES",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                Book book = Book.findById(Book.class, pointer);
+                                book.delete();
+                                List<Book> books = Book.listAll(Book.class);
+                                mAdapter = new BooksAdapter(context, books);
+                                mAdapter.notifyDataSetChanged();
+                                recyclerView.setAdapter(mAdapter);
+                                dialog.dismiss();
+                            }
+                        });
+                alertDialog.show();
+                //
             }
         }));
 
@@ -379,7 +406,5 @@ public class MainActivity extends AppCompatActivity {
         recyclerView.setAdapter(mAdapter);
 
     }
-    
-}
 ```
 
