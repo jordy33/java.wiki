@@ -552,6 +552,9 @@ public class MainActivity extends AppCompatActivity {
                         c.drawBitmap(icon,null,icon_dest,p);
                     }
                 }
+                if (!isCurrentlyActive){
+                    c.drawColor(Color.WHITE);
+                }
                 super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
             }
         };
