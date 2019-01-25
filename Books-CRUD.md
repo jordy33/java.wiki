@@ -512,7 +512,7 @@ public class MainActivity extends AppCompatActivity {
                 if (direction == ItemTouchHelper.LEFT){
                     Log.d(msg,"Left");
                     List<Book> books = Book.listAll(Book.class);
-                    String title=books.get(pointer).getTitle();
+                    String title=books.get(position).getTitle();
                     List<Book> myQuerybooks = Book.findWithQuery(Book.class, "Select * from Book where title = ?", title);
                     for (Book currentBook:myQuerybooks){
                         currentBook.delete();
