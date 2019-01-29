@@ -22,5 +22,6 @@ Java Guide:
 18. Android RecyclerView with OnItemClickListener [[here](https://github.com/jordy33/java/wiki/Android-RecyclerView-with-OnItemClickListener)]
 19. Sugar-ORM-Example [[here](https://github.com/jordy33/java/wiki/Sugar-ORM-Example)]
 20. Books CRUD [[here](https://github.com/jordy33/java/wiki/Books-CRUD)]
+21. HTTP get [[here](https://github.com/jordy33/java/wiki/Mexico's-Weather)]
 
 
