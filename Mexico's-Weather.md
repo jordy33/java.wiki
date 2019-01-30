@@ -180,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
         temperature = (TextView) findViewById(R.id.temperature);
         spinner = (ProgressBar)findViewById(R.id.progressBar1);
         spinner.setVisibility(View.VISIBLE);
-        String url="http://api.openweathermap2.org/data/2.5/weather?q=Mexico,mx&mode=json&units=metric&cnt=7&appid=d0aa2d3106f2aa9e95523348582e2d6c" ;
+        String url="http://api.openweathermap.org/data/2.5/weather?q=Mexico,mx&mode=json&units=metric&cnt=7&appid=d0aa2d3106f2aa9e95523348582e2d6c" ;
         Requests handler = new Requests(url,getApplicationContext(), new OnEventListener<JSONObject>() {
             @Override
             public void onSuccess(JSONObject response) {
