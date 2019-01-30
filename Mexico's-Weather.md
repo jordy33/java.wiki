@@ -121,7 +121,7 @@ public class Requests extends AsyncTask<Void, Void, String> {
                     obj = new JSONObject(response);
                 } catch (Throwable t) {
                     Log.e("My App", "Could not parse malformed JSON:" );
-                    mCallBack.onSuccess(errorjson);
+                    mCallBack.onFailure(mException);
                 }
                 mCallBack.onSuccess(obj);
                 Log.d("INFO","Callback Sucess");
