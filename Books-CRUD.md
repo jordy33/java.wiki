@@ -30,6 +30,8 @@ Otherwise Sugar ORM wont work
 
 
 ```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <application
         .
         .
@@ -296,6 +298,12 @@ _Add the following:_
         app:showAsAction="always"
         android:icon="@drawable/plus48x48"
         android:title="Go Back"/>
+    <item
+        android:id="@+id/action_ws"
+        android:orderInCategory="100"
+        app:showAsAction="always"
+        android:icon="@drawable/gear48x48"
+        android:title="Go Back"/>
 </menu>
 ```
 ### 8 Add new Empty Activity BooksAddActivity
@@ -422,6 +430,7 @@ public class BooksAddActivity extends AppCompatActivity {
 _Insert the following:_
 ```
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -430,6 +439,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.os.Bundle;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.RecyclerView;
@@ -439,6 +449,10 @@ import android.view.MenuItem;
 import android.util.Log;
 import android.view.View;
 
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.List;
 
@@ -494,7 +508,7 @@ public class MainActivity extends AppCompatActivity {
         // Swipe Listener
         //
 
-        ItemTouchHelper.SimpleCallback simpleCallbackItemTouchHelper = new ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT){
+        ItemTouchHelper.SimpleCallback simpleCallbackItemTouchHelper = new ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT){
 
             @Override
             public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
@@ -513,6 +527,7 @@ public class MainActivity extends AppCompatActivity {
                     Log.d(msg,"Left");
                     List<Book> books = Book.listAll(Book.class);
                     String title=books.get(position).getTitle();
+                    Log.d(msg,"Title to erase:"+title);
                     List<Book> myQuerybooks = Book.findWithQuery(Book.class, "Select * from Book where title = ?", title);
                     for (Book currentBook:myQuerybooks){
                         currentBook.delete();
@@ -581,6 +596,62 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_add) {
             Log.d("INFO", "settings tapped: ");
             startActivity(new Intent(getApplicationContext(), BooksAddActivity.class));
+            return true;
+        }
+        if (id == R.id.action_ws) {
+            AlertDialog alertDialog = new AlertDialog.Builder(MainActivity.this).create();
+            alertDialog.setTitle("Data Uploader");
+            alertDialog.setMessage("Are you sure you want to upload?");
+            alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, "NO",
+                    new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int which) {
+                            dialog.dismiss();
+                        }
+                    });
+            alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "YES",
+                    new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int which) {
+                            Log.d(msg, "Uploading");
+                            Book.deleteAll(Book.class);
+                            String url="https://mercury.dudewhereismy.mx/getBooks" ;
+                            Requests handler = new Requests(url,getApplicationContext(), new OnEventListener<JSONObject>() {
+                                @Override
+                                public void onSuccess(JSONObject response) {
+                                    Log.d("INFO","onSuccess");
+                                    Log.d("INFO",response.toString());
+                                    if (response.has("books")) {
+                                        try {
+                                            JSONArray jsonArray = response.getJSONArray("books");
+                                            for(int i = 0; i < jsonArray.length(); i++){
+                                                //Log.d("INFO",jsonArray.getString(i));
+                                                JSONObject obj = jsonArray.getJSONObject(i);
+                                                String jsontitle =  obj.optString("title");
+                                                String jsonedition =  obj.optString("edition");
+                                                //Log.d("INFO","Title:"+jsontitle);
+                                                Book book = new Book(jsontitle, jsonedition);
+                                                book.save();
+                                            }
+                                            List<Book> books = Book.listAll(Book.class);
+                                            mAdapter = new BooksAdapter(getApplicationContext(), books);
+                                            mAdapter.notifyDataSetChanged();
+                                            recyclerView.setAdapter(mAdapter);
+
+                                        }
+                                        catch (JSONException e) { }
+
+                                    }
+                                }
+                                @Override
+                                public void onFailure(Exception e) {
+                                    Log.d("INFO","onError");
+
+                                }
+                            });
+                            handler.execute();
+
+                        }
+                    });
+            alertDialog.show();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -736,4 +807,150 @@ _Modify activity_books_edit with the following:_
         app:layout_constraintStart_toStartOf="parent" />
 
 </android.support.constraint.ConstraintLayout>
+```
+### 12. Insert Request class and insert the following:
+```
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+//https://developer.android.com/reference/android/os/AsyncTask
+
+public class Requests extends AsyncTask<Void, Void, String> {
+    private OnEventListener<JSONObject> mCallBack;
+    Context mContext;
+    public String urldata;
+    public Exception mException;
+
+    public Requests(String urlparam,Context context, OnEventListener callback) {
+        mCallBack = callback;
+        mContext = context;
+        urldata=urlparam;
+    }
+    @Override
+    protected String doInBackground(Void... params) {
+        // These two need to be declared outside the try/catch
+        // so that they can be closed in the finally block.
+        HttpURLConnection urlConnection = null;
+        BufferedReader reader = null;
+        Log.d("INFO","Executing in background<<<<<<<<<<");
+        // Will contain the raw JSON response as a string.
+        String JsonStr = null;
+
+        if(haveNetworkConnection(mContext)){
+            try {
+                URL url = new URL(urldata);
+                Log.d("INFO",url.toString());
+                urlConnection = (HttpURLConnection) url.openConnection();
+                urlConnection.setRequestMethod("GET");
+                urlConnection.setConnectTimeout(10000); //set timeout to 5 seconds
+                urlConnection.connect();
+                // Read the input stream into a String
+                InputStream inputStream = urlConnection.getInputStream();
+                StringBuffer buffer = new StringBuffer();
+                if (inputStream == null) {
+                    // Nothing to do.
+                    return null;
+                }
+                reader = new BufferedReader(new InputStreamReader(inputStream));
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    // Since it's JSON, adding a newline isn't necessary (it won't affect parsing)
+                    // But it does make debugging a *lot* easier if you print out the completed
+                    // buffer for debugging.
+                    buffer.append(line + "\n");
+                }
+
+                if (buffer.length() == 0) {
+                    // Stream was empty.  No point in parsing.
+                    return null;
+                }
+                JsonStr = buffer.toString();
+
+                return JsonStr;
+            } catch (Exception e) {
+                Log.e("PlaceholderFragment", "Error ", e);
+                // If the code didn't successfully get the data, there's no point in attemping
+                // to parse it.
+                mException = e;
+                return null;
+            } finally{
+                if (urlConnection != null) {
+                    urlConnection.disconnect();
+                }
+                if (reader != null) {
+                    try {
+                        reader.close();
+                    } catch (final IOException e) {
+                        Log.e("PlaceholderFragment", "Error closing stream", e);
+                    }
+                }
+            }
+        }
+        else {
+            mException=new Exception("No Internet!");
+            return null;
+        }
+    }
+
+    @Override
+    protected void onPostExecute(String response) {
+        super.onPostExecute(response);
+        Log.d("INFO","Callback:"+mCallBack);
+
+        if (mCallBack != null) {
+            if (mException == null) {
+                JSONObject obj=null;
+                JSONObject errorjson=null;
+                try {
+                    String errorstring = "{\"Error\":\"Could not parse malformed JSON\"}";
+                    errorjson = new JSONObject(errorstring);
+                }
+                catch(Throwable t)
+                {Log.e("My App", "Could not parse malformed ERORR JSON");}
+                try {
+                    obj = new JSONObject(response);
+                } catch (Throwable t) {
+                    Log.e("My App", "Could not parse malformed JSON:" );
+                    mCallBack.onFailure(mException);
+                }
+                mCallBack.onSuccess(obj);
+                Log.d("INFO","Callback Sucess");
+            }
+        } else {
+            Log.d("INFO","Callback Failure:");
+            mCallBack.onFailure(mException);
+        }
+    }
+    private boolean haveNetworkConnection(Context context) {
+        boolean haveConnectedWifi = false;
+        boolean haveConnectedMobile = false;
+
+        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo[] netInfo = cm.getAllNetworkInfo();
+        for (NetworkInfo ni : netInfo) {
+            if (ni.getTypeName().equalsIgnoreCase("WIFI"))
+                if (ni.isConnected())
+                    haveConnectedWifi = true;
+            if (ni.getTypeName().equalsIgnoreCase("MOBILE"))
+                if (ni.isConnected())
+                    haveConnectedMobile = true;
+        }
+        return haveConnectedWifi || haveConnectedMobile;
+    }
+
+}
+```
+
+### 13. Create OnEventListener class and insert the following:
+```
+public interface OnEventListener<T> {
+    public void onSuccess(T object);
+    public void onFailure(Exception e);
+}
 ```
