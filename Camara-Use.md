@@ -1,3 +1,5 @@
+### Source from:[[Here]](https://developer.android.com/guide/topics/media/camera#java)
+
 ### Modify AndroidManifest.xml
 ```
 <?xml version="1.0" encoding="utf-8"?>
