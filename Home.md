@@ -24,5 +24,6 @@ Java Guide:
 20. Books CRUD [[here](https://github.com/jordy33/java/wiki/Books-CRUD)]
 21. HTTP get [[here](https://github.com/jordy33/java/wiki/Mexico's-Weather)]
 22. Pets GET/POST/PUT/DELETE [[here](https://github.com/jordy33/java/wiki/Pets-REST-(GET-PUT-POST-DELETE))]
+23. Camera [[here](https://github.com/jordy33/java/wiki/Camara-Use)]
 
 
