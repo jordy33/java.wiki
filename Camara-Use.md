@@ -1350,3 +1350,9 @@ public class MainActivity extends AppCompatActivity {
     </style>
 </resources>
 ```
+
+
+Icon:
+```
+https://makeappicon.com/
+```
