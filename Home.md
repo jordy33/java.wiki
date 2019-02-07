@@ -25,6 +25,6 @@ Java Guide:
 21. HTTP get [[here](https://github.com/jordy33/java/wiki/Mexico's-Weather)]
 22. Pets GET/POST/PUT/DELETE [[here](https://github.com/jordy33/java/wiki/Pets-REST-(GET-PUT-POST-DELETE))]
 23. Camera [[here](https://github.com/jordy33/java/wiki/Camara-Use)]
-24. Camera posting an image in TGs [[here](https://github.com/jordy33/java/wiki/Camera-Posting-image)]
+24. Camera: posting an image in TGs [[here](https://github.com/jordy33/java/wiki/Camera-Posting-image)]
 
 
