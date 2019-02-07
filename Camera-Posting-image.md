@@ -1307,6 +1307,10 @@ public class Camera2BasicFragment extends Fragment
 
 ```
 ### In TGs create table Assets
+At the top:
+```
+from sqlalchemy.dialects.mysql import LONGTEXT
+```
 ```
 class Assets(DeclarativeBase):
     __tablename__ = 'assets'
