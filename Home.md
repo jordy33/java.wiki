@@ -26,5 +26,6 @@ Java Guide:
 22. Pets GET/POST/PUT/DELETE [[here](https://github.com/jordy33/java/wiki/Pets-REST-(GET-PUT-POST-DELETE))]
 23. Camera [[here](https://github.com/jordy33/java/wiki/Camara-Use)]
 24. Camera: posting an image in TGs [[here](https://github.com/jordy33/java/wiki/Camera-Posting-image)]
+25. Display an Image [[here](https://github.com/jordy33/java/wiki/Display-image-in-Android)]
 
 
