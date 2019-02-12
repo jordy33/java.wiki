@@ -28,4 +28,6 @@ Java Guide:
 24. Camera: posting an image in TGs [[here](https://github.com/jordy33/java/wiki/Camera-Posting-image)]
 25. Display an Image [[here](https://github.com/jordy33/java/wiki/Display-image-in-Android)]
 
+27. Transitions [[here](https://github.com/jordy33/java/wiki/Transitions)]
+
 
