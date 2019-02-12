@@ -1,6 +1,4 @@
-Java Guide:  
-
- 
+### Java Guide:  
 
 1. Object-Oriented-Programming [[Here](https://github.com/jordy33/java/wiki/Object-Oriented-Programming)] 
 2. Variable types [[Here](https://github.com/jordy33/java/wiki/Java-Variables)] 
@@ -27,7 +25,5 @@ Java Guide:
 23. Camera [[here](https://github.com/jordy33/java/wiki/Camara-Use)]
 24. Camera: posting an image in TGs [[here](https://github.com/jordy33/java/wiki/Camera-Posting-image)]
 25. Display an Image [[here](https://github.com/jordy33/java/wiki/Display-image-in-Android)]
-
+26. Gestures [[here](https://github.com/jordy33/java/wiki/Gestures)]
 27. Transitions [[here](https://github.com/jordy33/java/wiki/Transitions)]
-
-
