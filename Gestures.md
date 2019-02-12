@@ -1,5 +1,5 @@
 ### Create an empty project Gestures
-
+_From: [[here]](https://developer.android.com/training/gestures/detector)_
 ### Modify MainActivity.java
 ```
 import android.support.v7.app.AppCompatActivity;
