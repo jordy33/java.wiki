@@ -2,7 +2,7 @@
 
 From [[here]](https://developer.android.com/guide/components/fragments#java)
 
-Create a project called Fragments
+Create a project called FragmentsTest
 
 ### In layout right click create new resource layout
 
