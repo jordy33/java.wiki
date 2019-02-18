@@ -200,3 +200,92 @@ public class MainActivity extends AppCompatActivity {
 
 }
 ```
+
+### Fragment With Transitions
+Modify MainActivity.java
+```
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.app.Fragment;
+import android.app.FragmentManager;
+import android.app.FragmentTransaction;
+import android.widget.FrameLayout;
+
+public class MainActivity extends AppCompatActivity {
+    Fragment fr;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    }
+    public void click2 (View v){
+
+        fr = new FragmentTwo();
+        FragmentManager fm = getFragmentManager();
+        FragmentTransaction fragmentTransaction = fm.beginTransaction();
+        fragmentTransaction.setCustomAnimations(R.animator.slide_right, R.animator.slide_left);
+        fragmentTransaction.addToBackStack(null);
+        fragmentTransaction.replace(R.id.fragment_place, fr);
+        fragmentTransaction.commit();
+
+    }
+    public void click1 (View v){
+
+        fr = new FragmentOne();
+        FragmentManager fm = getFragmentManager();
+        FragmentTransaction fragmentTransaction = fm.beginTransaction();
+        fragmentTransaction.setCustomAnimations(R.animator.fade_in, R.animator.fade_out);
+        fragmentTransaction.addToBackStack(null);
+        fragmentTransaction.replace(R.id.fragment_place, fr);
+        fragmentTransaction.commit();
+
+    }
+
+}
+
+```
+### Add Folder animator in res
+Right Click new Animator resource file
+add fade_in.xml with the following code:
+```
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/accelerate_quad"
+    android:valueFrom="0"
+    android:valueTo="1"
+    android:propertyName="alpha"
+    android:duration="@android:integer/config_mediumAnimTime" />
+
+```
+Right Click new Animator resource file
+add fade_out.xml with the following code:
+```
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/accelerate_quad"
+    android:valueFrom="1"
+    android:valueTo="0"
+    android:propertyName="alpha"
+    android:duration="@android:integer/config_mediumAnimTime" />
+
+```
+Right Click new Animator resource file
+add slide_left.xml with the following code:
+```
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="x"
+    android:valueType="floatType"
+    android:valueFrom="-1280"
+    android:valueTo="0"
+    android:duration="900"/>
+```
+Right Click new Animator resource file
+add slide_right.xml with the following code:
+```
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="x"
+    android:valueType="floatType"
+    android:valueFrom="1280"
+    android:valueTo="0"
+    android:duration="900"/>
+
+```
