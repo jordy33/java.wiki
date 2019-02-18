@@ -27,3 +27,4 @@
 25. Display an Image [[here](https://github.com/jordy33/java/wiki/Display-image-in-Android)]
 26. Gestures [[here](https://github.com/jordy33/java/wiki/Gestures)]
 27. Transitions [[here](https://github.com/jordy33/java/wiki/Transitions)]
+28. Fragments [[here](https://github.com/jordy33/java/wiki/Fragments)]
