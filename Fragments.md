@@ -1,5 +1,7 @@
 ### Fragments
 
+From [[here]](https://developer.android.com/guide/components/fragments#java)
+
 Create a project called Fragments
 
 ### In layout right click create new resource layout
